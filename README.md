@@ -6,7 +6,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
 ![Live](https://img.shields.io/badge/live-evanh.dev-2F855A)
 
-A personal portfolio written once and rendered three ways — a page, a sixty-slide WebGL deck and a Chinese summary — with a voice guide in the corner that talks you through it, answers only from the homepage, and shows you what it is talking about: the page scrolls there, and a project's card opens. An answer you can check beats an answer you have to believe. **Has real readers**: live at evanh.dev.
+A personal portfolio written once and rendered three ways — a page, a sixty-slide WebGL deck and a Chinese summary — with a voice guide in the corner that talks you through it, answers only from the homepage and the public READMEs it links to, and shows you what it is talking about: the page scrolls there, and a project's card opens. An answer you can check beats an answer you have to believe. **Has real readers**: live at evanh.dev.
 
 **[Open the site](https://evanh.dev/)** · **[The canvas deck](https://evanh.dev/explore/)** · **[中文摘要](https://evanh.dev/zh/)**
 
@@ -14,7 +14,7 @@ A personal portfolio written once and rendered three ways — a page, a sixty-sl
 |---|---|
 | **Problem** | A portfolio is read two ways: a recruiter has thirty seconds and wants facts, an engineer wants to look around. Write it twice and the copies drift apart within a week; add an AI assistant and it usually answers from a third copy in its prompt. |
 | **What I built** | One set of content rendered three ways: a page, a canvas you can pan and zoom, and a Chinese page. An AI voice guide talks you through the page and answers questions, scrolling to what it is describing and opening that project's card. |
-| **Key choice** | The guide may only answer from the homepage; never the invite-only reading room, the résumé or private repositories. Whether I am available for work is quoted word for word, never left to the model to reason out, because it would reason its way to a wrong answer. |
+| **Key choice** | The guide may only answer from the homepage and the public READMEs it links to; never the invite-only reading room, the résumé or private repositories. Whether I am available for work is quoted word for word, never left to the model to reason out, because it would reason its way to a wrong answer. |
 | **Results** | On 19 real questions, the guide gave the model the right slide every time (the first version managed 7 of 16). A live answer takes 4.4 to 5.3 seconds, down from 1.6 to 16.3. Both measured on the live site on 15 November 2026. |
 | **What went wrong, and limits** | After the move to a new domain, the host was adding an analytics script to every page while the terms page said there was none. A stricter security policy caught it three days later, and it was switched off. On 26 December 2026 the whole projects section turned out to be blank on phones, while every check was green, because none of them had a screen; it was fixed, and every release is now looked at on four phone and desktop screens first. Limits: the canvas and the guide are English only. The tour is a fixed recording, so it never says more than the page does; answers to a question asked with Ask are spoken live by a model and are not checked before you hear them. |
 | **Tools** | Next.js · PixiJS · Cloudflare Pages · Azure Functions · Claude Code |
@@ -65,7 +65,7 @@ Measured on the live site: 4.4 to 5.3 seconds, consistently.
 
 Boundaries, rather than features — what the thing will and will not do.
 
-- **The guide answers from the site, or not at all.** Its whole knowledge is generated from the exported homepage, so it cannot describe a version of the site that no longer exists.
+- **The guide answers from what is published, or not at all.** Its whole knowledge is generated from the exported homepage and those READMEs, so it cannot describe a version of the site that no longer exists.
 - **Availability is quoted, never reasoned about.** The guide repeats the sentence I wrote; the model does not work it out.
 - **The source line is a fact about the request, not about the reply.** Retrieval happens first; the passage named underneath is one the model was handed.
 - **The guide is read-only.** Nothing it says can reach the content. Content changes go through the build like any other change.
@@ -77,7 +77,7 @@ Boundaries, rather than features — what the thing will and will not do.
 
 ## What works today, and what does not
 
-Working: one content source behind a typed loader, with the page, the deck, the menu, the search index, the sitemap, the Chinese page and the guide's catalogue all derived from it. Both renderers, with the DOM left in the accessibility tree. The opt-in voice guide, which opens project cards as it talks. 140 unit tests for the site and 51 for the broker.
+Working: one content source behind a typed loader, with the page, the deck, the menu, the search index, the sitemap, the Chinese page and the guide's catalogue all derived from it. Both renderers, with the DOM left in the accessibility tree. The opt-in voice guide, which opens project cards as it talks. 144 unit tests for the site and 51 for the broker.
 
 Not finished: the Chinese page's share card is still drawn in English, because `next/og` needs an embedded CJK font. And there is no authentication anywhere; everything here is public by design.
 
